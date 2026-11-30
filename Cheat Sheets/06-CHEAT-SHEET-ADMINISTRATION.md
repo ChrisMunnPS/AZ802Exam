@@ -77,6 +77,12 @@
 - WAC high availability = two gateways, active-passive, shared certificate, load balancer or DNS name.
 - WAC Azure tools require the gateway to be **registered with Azure**.
 
+## Hyper-V and containers
+
+- Generation 2 adds UEFI, Secure Boot, vTPM and no IDE devices; shielded VMs and guest BitLocker require it.
+- A **production checkpoint** uses VSS inside the guest and stores no memory state; a standard checkpoint saves the running state.
+- **Process isolation** shares the host kernel; **Hyper-V isolation** gives the container its own kernel. The host needs the Containers feature, and base images are Nano Server, Server Core or Windows.
+
 ## Fast facts
 
 - Arc agent services fail to start after hardening: check service identity and logon rights.

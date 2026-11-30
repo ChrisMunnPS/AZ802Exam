@@ -56,6 +56,12 @@
 - File screening blocks by file group, such as executables, on a path.
 - Per-share SMB encryption protects regulated data without breaking other shares.
 
+## SMB over QUIC
+
+- Uses **UDP 443** with TLS 1.3, so remote and mobile clients reach a share when TCP 445 is blocked; no VPN is required.
+- Server side: Windows Server 2022 Datacenter or Azure Edition, or Windows Server 2025, with a server certificate; clients need Windows 11 or Windows Server 2022 and later.
+- The share keeps normal SMB permissions; QUIC changes the transport, not the authorisation model.
+
 ## Volumes and platforms
 
 | Technology | Use it for | Key limit |
