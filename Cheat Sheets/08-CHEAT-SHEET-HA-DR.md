@@ -73,13 +73,6 @@
 - Backup vaults and Recovery Services vaults are different resources; Site Recovery uses Recovery Services.
 - Azure Backup is not a failover mechanism; it restores.
 
-## NLB versus clustering
-
-- **Network Load Balancing** spreads stateless TCP/UDP traffic over identical nodes with port rules and affinity; it has no shared storage and no quorum.
-- **Failover clustering** protects a stateful role with shared or replicated storage plus quorum; one node owns the role at a time.
-- A **host cluster** makes VMs highly available; a **guest cluster** runs an application inside VMs across hosts using a shared VHDX or iSCSI LUN.
-- NLB does not fail over a database, and a cluster does not load-balance web requests; large designs use both layers.
-
 ## Fast facts
 
 - Failover clustering is for availability of a service; network load balancing distributes stateless traffic.

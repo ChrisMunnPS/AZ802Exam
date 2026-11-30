@@ -70,14 +70,8 @@
 - Security Compliance Toolkit and **Policy Analyzer** diff current GPOs against the Microsoft baseline.
 - Advanced audit subcategories are ignored unless **Force audit policy subcategory settings to override** is enabled.
 - Certificate template abuse: remove **Enrollee Supplies Subject**, restrict enrolment, revoke issued certificates.
-
-## Group Policy, DNS and DHCP
-
-- Central Store: ADMX in `PolicyDefinitions` under SYSVOL, matching ADML in its language folder; every admin then edits one template set.
-- Closest link wins; **Enforced** overrides inheritance and cannot be blocked; loopback **Merge** keeps user policy, **Replace** discards it; WMI filters are evaluated on the client.
-- Split-horizon DNS serves separate internal and public zones; conditional forwarders need recursion; DNSSEC validation needs a trust anchor matching the zone's key-signing key.
-- DHCP **load balance** keeps both servers active; **hot standby** reserves a partner scope. A reservation binds a MAC; an exclusion withholds a range.
-- Authorise DHCP servers in AD DS, and name allowed secondaries on zone transfers, never "any server".
+- DNS zone transfers should name allowed secondary servers, never "any server".
+- Authorise DHCP servers in AD DS to stop rogue Windows DHCP servers.
 
 ## Fast facts
 

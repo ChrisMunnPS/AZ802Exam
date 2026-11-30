@@ -19,7 +19,7 @@
 
 A free, full-length practice exam for **Exam AZ-802: Windows Server Hybrid Administrator Associate**, built from the Microsoft Learn AZ-802 learning paths. It recreates the sitting closely enough to be useful: a weighted 55-question draw, a 120-minute clock, scaled scoring against the 700 pass mark, three multi-question case studies, and eight architecture diagrams used by twenty-nine items.
 
-The bank is **289 questions** split across the five skills-measured domains: securing Windows Server and hybrid infrastructure, hybrid identity, server workloads, storage and file services, and high availability with disaster recovery. It deliberately over-covers the pairs candidates mix up - Azure File Sync versus Azure Files, DFS Replication versus Storage Replica, PHS versus PTA versus federation, Cloud Sync versus Connect Sync, Protected Users versus authentication policy silos, quorum models and witness types, replication versus backup, and Azure Backup versus Azure Site Recovery. The 2026-11 rebalance also fills the objectives a list-only bank usually misses: Group Policy scope, Central Store and ADMX/ADML, loopback and WMI filtering; DNS forwarding, split-horizon and DNSSEC; DHCP failover and reservations; Hyper-V generations, checkpoints, live migration and shielded VMs; container isolation and base images; performance and event-log monitoring; and the Windows Hello for Business trust models.
+The bank is **289 questions** split across the five skills-measured domains: securing Windows Server and hybrid infrastructure, hybrid identity, server workloads, storage and file services, and high availability with disaster recovery. It deliberately over-covers the pairs candidates mix up - Azure File Sync versus Azure Files, DFS Replication versus Storage Replica, PHS versus PTA versus federation, Cloud Sync versus Connect Sync, Protected Users versus authentication policy silos, quorum models and witness types, replication versus backup, and Azure Backup versus Azure Site Recovery.
 
 Everything runs client-side. There is no account, no install, no server, no analytics, and no network call after the page loads - scores and review history stay in the visitor's own browser.
 
@@ -37,8 +37,6 @@ It is an independent study tool. It is not affiliated with, endorsed by, or conn
 **It behaves like the real exam.** Fifty-five questions drawn by domain weight (14 / 12 / 11 / 9 / 9), 131 seconds each, a running clock, flag-for-review, a question palette, and submit-on-timeout. No practice-mode shortcuts unless you ask for them.
 
 **Explanations teach, not just score.** Every item carries a rationale, a note on why each distractor fails, an exam tip, and the Microsoft Learn module and unit it came from.
-
-**Whole-blueprint coverage.** The bank is not biased toward the easy objectives: Group Policy scope and templates, DNS forwarding and DNSSEC, DHCP failover, Hyper-V checkpoints and live migration, container isolation, performance baselines, event forwarding, Windows Hello trust models and SMB over QUIC all have dedicated items, and the answer key is balanced across A-D instead of defaulting to the first option.
 
 **Three case studies.** Twenty-four questions hang off shared scenarios - Contoso's two-domain hybrid identity modernisation, Fabrikam's 900-server datacentre consolidation, and Tailwind Financial's tier 0 and protocol hardening - so you practise holding context across a case, the way the real exam does.
 
@@ -117,11 +115,11 @@ Five one-page A4 sheets, written from the same course snapshot as the bank:
 
 | Sheet | Covers |
 |---|---|
-| `04-CHEAT-SHEET-HYBRID-IDENTITY.md` | Entra Connect versus Cloud Sync, PHS / PTA / federation, Windows Hello trust models and PIN reset, writeback, seamless SSO, Entra Domain Services, FSMO and replication errors |
-| `05-CHEAT-SHEET-SECURITY.md` | PAWs and tiers, LAPS, Protected Users versus silos, gMSAs, Credential Guard, BitLocker, Group Policy scope and loopback, DNS and DHCP, SMB hardening, WDAC, Defender |
-| `06-CHEAT-SHEET-ADMINISTRATION.md` | Azure Arc versus Windows Admin Center, Update Manager, Azure Migrate, Server Core, Hyper-V generations and checkpoints, containers, remote management |
-| `07-CHEAT-SHEET-STORAGE.md` | SMB and permissions, SMB over QUIC, FSRM, deduplication, Storage Spaces, DFS, Azure Files, Azure File Sync, Storage Migration Service, Storage Replica |
-| `08-CHEAT-SHEET-HA-DR.md` | Clustering, quorum and witnesses, Network Load Balancing versus clustering, Storage Replica versus Hyper-V Replica, Site Recovery versus Backup |
+| `04-CHEAT-SHEET-HYBRID-IDENTITY.md` | Entra Connect versus Cloud Sync, PHS / PTA / federation, writeback, seamless SSO, Entra Domain Services, FSMO and replication errors |
+| `05-CHEAT-SHEET-SECURITY.md` | PAWs and tiers, LAPS, Protected Users versus silos, gMSAs, Credential Guard, BitLocker, SMB hardening, WDAC, Defender |
+| `06-CHEAT-SHEET-ADMINISTRATION.md` | Azure Arc versus Windows Admin Center, Update Manager, Azure Migrate, Server Core, remote management |
+| `07-CHEAT-SHEET-STORAGE.md` | SMB and permissions, FSRM, deduplication, Storage Spaces, DFS, Azure Files, Azure File Sync, Storage Migration Service, Storage Replica |
+| `08-CHEAT-SHEET-HA-DR.md` | Clustering, quorum and witnesses, Storage Replica versus Hyper-V Replica, Site Recovery versus Backup |
 
 `09-CHEAT-SHEETS.html` bundles all five into a print pack - open it, press **Print all five sheets**, and each sheet lands on its own A4 page with no reflow.
 
@@ -187,51 +185,6 @@ No cookies, no requests to third parties, no telemetry. Clearing site data for t
 - Visible focus rings and readable contrast in both themes.
 - `prefers-reduced-motion` disables the fireworks and shortens transitions.
 - Diagrams are hidden from assistive technology; every diagram question restates the figure in prose.
-
----
-
-## For maintainers
-
-The repository ships the built simulator. Authoring sources, the compiler, and the packaging scripts live in the working kit, not here.
-
-**Pipeline**
-
-```text
-sources\sec1-security.md ... sec6-cases.md  ->  01-Build-Question-Bank.bat  ->  exam-sim\questions.js
-exam-sim\ engine (local copy)               ->  02-Package-Standalone.bat   ->  verified self-contained
-exam-sim\                                   ->  03-Make-Web-Copy.bat        ->  publish\az-802\ (upload folder)
-cheat sheets 04-08                          ->  node tools\build-cheat-sheets.mjs  ->  09-CHEAT-SHEETS.html
-```
-
-**Publishing**
-
-1. Copy the seven runtime files into the portfolio repo at `exam-sim/az-802/`.
-2. Push to `main`; GitHub Pages deploys automatically.
-3. Live at `https://chrismunnps.github.io/exam-sim/az-802/`.
-4. After replacing `questions.js`, bump the reference in `index.html` so returning visitors do not keep a cached bank.
-
-**Authoring format** (one block per question, validated on build):
-
-```markdown
-##Q266|domain=identity|topic=Contoso authentication method retention|level=easy|style=scenario|tags=hybrid,ad-ds|case=contoso-hybrid
-Stem text, ending with a question mark.
-
-- A. First option
-- B. Second option
-- C. Third option
-- D. Fourth option
-
-##A266
-Correct: **A**
-
-Explanation of 300+ characters that names why each distractor fails.
-
-Exam tip: The one-line rule to remember.
-
-Source: Module name - Unit name
-```
-
-The compiler refuses to write the bank unless every gate passes: structure, explanation length, `Exam tip`, multi-answer labelling, unique topics and stems, diagram keys, per-domain and per-case counts, the difficulty/style/multi/diagram mix, and minimum tag coverage.
 
 ---
 

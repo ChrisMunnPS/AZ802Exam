@@ -64,14 +64,6 @@
 | Direction of sync | One way from Entra ID | You design it |
 | Patching of DCs | Microsoft | You |
 
-## Windows Hello for Business
-
-- **Cloud Kerberos trust** needs Entra Kerberos and supported domain controllers, but no AD FS and no certificate infrastructure.
-- **Key trust** stores the Hello public key in Entra ID; **certificate trust** adds a PKI and is the fit when on-premises resources or AD FS must accept Hello sign-in.
-- Prerequisites: the device is Entra joined or hybrid joined, enrolment is pushed by Intune or GPO, and a TPM 2.0 plus PIN are available.
-- PIN reset creates a **new Hello container and key pair** and invalidates the old keys; it needs network connectivity and Entra authentication.
-- Shared devices use **FIDO2 security keys** or web sign-in; Windows Hello for Business is a per-user credential.
-
 ## Fast facts
 
 - Forest is the AD DS **security boundary**; domain and OU are not.
