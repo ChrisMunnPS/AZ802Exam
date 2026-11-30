@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-802 cheat sheets - print pack</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #eef2f7;
+    color: #14181f;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #fff;
+    border-bottom: 1px solid #d8dee9;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .toolbar strong { font-size: .95rem; }
+  .toolbar span { font-size: .76rem; color: #4b5563; }
+  .toolbar button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #fff;
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .toolbar button:hover { background: #115e59; }
+  .pack { padding: 18px; display: grid; gap: 18px; justify-content: center; }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 8mm;
+    background: #fff;
+    box-shadow: 0 10px 30px -18px rgba(16, 24, 40, .55);
+    border: 1px solid #e2e8f0;
+    font-size: 8pt;
+    line-height: 1.15;
+    column-count: 2;
+    column-gap: 6mm;
+    column-fill: auto;
+  }
+  h1 {
+    margin: 0 0 1.5mm;
+    padding-bottom: 1mm;
+    border-bottom: 1.4pt solid #0f766e;
+    font-size: 14.5pt;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+    column-span: all;
+  }
+  h2 {
+    margin: 0 0 .35mm;
+    padding: .7mm 0 .45mm;
+    border-bottom: .7pt solid #cbd5e1;
+    font-size: 10.2pt;
+    line-height: 1.12;
+    color: #0f766e;
+    break-after: avoid;
+  }
+  p { margin: 0 0 1.2mm; }
+  p.note {
+    margin: 1mm 0 1.5mm;
+    font-size: 7.3pt;
+    color: #4b5563;
+  }
+  code {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: .92em;
+    background: #eef2f9;
+    padding: 0 .5mm;
+    border-radius: 1mm;
+  }
+  table {
+    width: 100%;
+    margin: 0 0 1.1mm;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  thead { display: table-header-group; }
+  th {
+    padding: .6mm .95mm;
+    background: #ccfbf1;
+    border: .5pt solid #99f6e4;
+    font-size: 7.8pt;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-align: left;
+    text-transform: uppercase;
+    color: #115e59;
+  }
+  td {
+    padding: .45mm .85mm;
+    border: .5pt solid #d7deea;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  td:first-child { width: 27%; font-weight: 600; color: #0f172a; }
+  tr { break-inside: avoid; }
+  table, thead, tbody { break-inside: avoid; }
+  ul { margin: 0 0 1.2mm; padding-left: 3.4mm; }
+  li { margin: 0 0 .4mm; }
+  footer {
+    column-span: all;
+    margin-top: 1.2mm;
+    padding-top: .8mm;
+    border-top: .5pt solid #cbd5e1;
+    font-size: 6.8pt;
+    color: #6b7280;
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .pack { display: block; padding: 0; }
+    .sheet {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      break-after: page;
+    }
+    .sheet:last-of-type { break-after: auto; }
+    @page { size: A4 portrait; margin: 7mm; }
+  }
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <div><strong>AZ-802 cheat sheets</strong> &middot; <span>five sheets, one A4 page each</span></div>
+  <button type="button" onclick="window.print()">Print all five sheets</button>
+</header>
+<main class="pack">
+<article class="sheet" id="sheet-1" aria-label="Hybrid identity">
+<h1>AZ-802 cheat sheet 1/5 - Hybrid identity</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Pick the authentication method first</h2>
+<table><thead><tr><th>Method</th><th>Password checked</th><th>Survives WAN outage</th><th>Watch out</th></tr></thead><tbody><tr><td>PHS</td><td>Entra ID, hash of hash</td><td>Yes</td><td>Hash sync is not plaintext; enables leaked-credential detection</td></tr><tr><td>PTA</td><td>AD DS, outbound agent</td><td>No</td><td>Run 2+ agents; one agent is a single point of failure</td></tr><tr><td>Federation (AD FS)</td><td>AD FS farm, on-premises</td><td>No</td><td>Token-signing certificate and WAP become the critical path</td></tr><tr><td>Certificate-based</td><td>Certificate authority</td><td>Partly</td><td>Does not replace password sign-in for everyone</td></tr></tbody></table>
+<ul><li>PHS answers &quot;cloud sign-in must work if the network fails&quot;.</li><li>PTA answers &quot;passwords must never leave the network, and no inbound ports&quot;.</li><li>Federation answers &quot;authentication must stay on-premises for compliance, plus remote access without VPN&quot;.</li><li>Staged rollout moves named groups from federation to PHS or PTA without changing the tenant default.</li></ul>
+<h2>Connect Sync versus Cloud Sync</h2>
+<table><thead><tr><th>Capability</th><th>Connect Sync</th><th>Cloud Sync</th></tr></thead><tbody><tr><td>Engine</td><td>Full sync engine with connector spaces and metaverse</td><td>Lightweight provisioning agents</td></tr><tr><td>Complex transformations</td><td>Yes, declarative rules and attribute precedence</td><td>Limited</td></tr><tr><td>Multi-forest</td><td>Yes, multiple AD DS connectors joined in the metaverse</td><td>Yes, designed for it</td></tr><tr><td>Writeback</td><td>Password, group, device</td><td>Password</td></tr><tr><td>Availability</td><td>Staging-mode standby server</td><td>Multiple lightweight agents</td></tr><tr><td>Pick it when</td><td>Custom rules, device writeback, large complex estates</td><td>Simple multi-forest sync, low maintenance</td></tr></tbody></table>
+<ul><li>Connect Sync: never install on a domain controller; dedicated member server; service runs as the <strong>ADSyncMSA</strong> gMSA.</li><li>Connector account needs narrow rights (replicate directory changes, password reset for writeback), not Domain Admins.</li><li>Changing OU or attribute scope needs <code>Start-ADSyncSyncCycle -PolicyType Initial</code>, not a delta cycle.</li><li>Staging mode = import and synchronise, <strong>no export</strong>. Retire the old server before you disable staging on the new one.</li></ul>
+<h2>Directory objects and identity plumbing</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th><th>Exam angle</th></tr></thead><tbody><tr><td>Source anchor</td><td>Immutable link between on-premises and cloud object (<code>ms-DS-ConsistencyGuid</code>)</td><td>Changing it creates a new cloud object</td></tr><tr><td>Soft match</td><td>Join on a shared attribute such as primary SMTP</td><td>Reuses existing cloud-only accounts</td></tr><tr><td>Hard match</td><td>Join on the source anchor already present</td><td>Source of truth is on-premises</td></tr><tr><td>Connector space</td><td>Per-directory view of an object</td><td>Where import and export happen</td></tr><tr><td>Metaverse</td><td>Joined, consolidated object</td><td>One identity across directories</td></tr></tbody></table>
+<ul><li>UPN suffix must be a <strong>verified domain</strong> in the tenant and should match on-premises, otherwise users sign in as <code>user@tenant.onmicrosoft.com</code>.</li><li>Password writeback is required for SSPR to change the on-premises password; PHS alone only flows upward.</li><li>Group writeback puts Microsoft 365 groups into AD DS; device writeback feeds AD FS device claims.</li><li>Cloud Sync password writeback needs the <strong>AD Recycle Bin</strong> enabled.</li></ul>
+<h2>Seamless SSO and hybrid join</h2>
+<ul><li>Seamless SSO uses the <strong>AZUREADSSOACC</strong> computer account and a Kerberos decryption key.</li><li>Key rollover: <code>Update-AzureADSignedInUserOnlyCredential</code> on-premises, then the Entra Connect rollover task for the cloud side.</li><li>Non-Microsoft browsers need the tenant URLs in their authentication allowlist.</li><li>Hybrid join needs a service connection point in AD DS plus the device registration endpoint; the device gets an Entra ID device object that Conditional Access can require.</li></ul>
+<h2>Entra Domain Services versus self-managed DCs</h2>
+<table><thead><tr><th>Need</th><th>Entra DS</th><th>Self-managed DCs in Azure</th></tr></thead><tbody><tr><td>LDAP, Kerberos, NTLM, domain join</td><td>Yes, managed</td><td>Yes</td></tr><tr><td>Domain administrator or schema admin</td><td>No</td><td>Yes</td></tr><tr><td>Custom schema or DC-level GPO</td><td>No</td><td>Yes</td></tr><tr><td>Direction of sync</td><td>One way from Entra ID</td><td>You design it</td></tr><tr><td>Patching of DCs</td><td>Microsoft</td><td>You</td></tr></tbody></table>
+<h2>Fast facts</h2>
+<ul><li>Forest is the AD DS <strong>security boundary</strong>; domain and OU are not.</li><li>Domain Naming Master: add or remove a domain. RID Master: new account creation. Infrastructure Master: keep it off a global catalog unless every DC is a GC.</li><li>Replication error <strong>1311</strong> = missing topology; check site links, subnets and connection objects.</li><li>Event <strong>2213</strong> on a DFSR volume = dirty shutdown; check backlog before reinitialising SYSVOL.</li><li>Entra Connect Health monitors the sync service; the provisioning log explains Cloud Sync decisions.</li></ul>
+<footer>AZ-802 cheat sheet 1 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+<article class="sheet" id="sheet-2" aria-label="Windows Server security">
+<h1>AZ-802 cheat sheet 2/5 - Windows Server security</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Privileged access: pick the right control</h2>
+<table><thead><tr><th>Control</th><th>What it actually does</th><th>When it is the answer</th></tr></thead><tbody><tr><td>Privileged access workstation (PAW)</td><td>Hardened, separately managed device used only for tier 0 work</td><td>Stop a compromised daily laptop from administering DCs</td></tr><tr><td>ESAE administrative forest</td><td>Separate forest for tier 0 accounts and DCs, one-way trust</td><td>Hard security boundary around tier 0</td></tr><tr><td>Protected Users</td><td>Global: blocks NTLM, Digest, CredSSP, unconstrained delegation, cached verifiers</td><td>Strict, domain-wide restriction is acceptable</td></tr><tr><td>Authentication policy silo</td><td>Scoped: binds accounts to hosts, ticket lifetime, NTLM denial</td><td>Restrict a named group of admins only</td></tr><tr><td>Tiered administration</td><td>Tier 0/1/2 control paths plus segmentation</td><td>Prevent lower-tier hosts reaching higher-tier interfaces</td></tr></tbody></table>
+<ul><li>A forest, not an OU, is the AD DS security boundary.</li><li>Delegation beats membership: give Reset Password on the tier 2 OU, not Account Operators.</li><li>PIM removes standing roles with time-bound activation, approval, MFA and justification.</li></ul>
+<h2>Local administrator passwords</h2>
+<table><thead><tr><th>Item</th><th>Windows LAPS</th></tr></thead><tbody><tr><td>Entra-joined device</td><td>Password stored in Microsoft Entra ID, read from Intune with the <strong>Local admin password</strong> permission</td></tr><tr><td>Domain-joined / hybrid server</td><td>Password stored in <strong>AD DS</strong>; hybrid join does not move it to Entra</td></tr><tr><td>Rotation</td><td>Policy-managed age, length and complexity</td></tr><tr><td>Encrypted password in AD DS</td><td>Reader needs both the password attribute and the encryption key permission</td></tr><tr><td>One-time use</td><td>Post-authentication actions reset the password and can sign the account out</td></tr></tbody></table>
+<h2>Service accounts and secrets</h2>
+<table><thead><tr><th>Account</th><th>Password managed by</th><th>Use it when</th></tr></thead><tbody><tr><td>gMSA</td><td>AD DS, rotated automatically, 240 characters</td><td>Multiple hosts, Kerberos, no manual rotation</td></tr><tr><td>Standalone MSA</td><td>Local computer</td><td>Single server, no domain identity</td></tr><tr><td>Domain user</td><td>People</td><td>Only when the app cannot use a gMSA</td></tr><tr><td>Built-in Administrator</td><td>Nobody</td><td>Never; disable it and use LAPS</td></tr></tbody></table>
+<ul><li>gMSA plus AES defeats Kerberoasting; monitor event <strong>4769</strong> for anomalous service ticket volume.</li><li>AS-REP roasting needs <strong>Do not require Kerberos preauthentication</strong>; find those accounts and enable it.</li><li>DCSync abuses <strong>DS-Replication-Get-Changes-All</strong>; audit who holds it and watch event <strong>4662</strong>.</li><li>Golden ticket recovery = reset <strong>krbtgt twice</strong>, with replication between resets.</li></ul>
+<h2>Credential and platform protection</h2>
+<ul><li>Credential Guard: virtualization-based isolation of LSA secrets; stops pass-the-hash, not disk theft.</li><li>BitLocker is per volume: encrypt OS, data and log volumes that hold directory data; escrow recovery keys in AD DS (schema extension plus policy).</li><li>Network unlock needs the certificate on clients and DCs, the right OIDs, and working DNS.</li><li>Kernel DMA Protection needs UEFI Secure Boot plus an IOMMU.</li><li>WDAC: audit mode first, refine publisher rules, then enforce. Never widen to whole folders.</li></ul>
+<h2>SMB and network hardening</h2>
+<table><thead><tr><th>Control</th><th>Protects</th><th>Note</th></tr></thead><tbody><tr><td>SMB signing</td><td>Integrity, relay resistance</td><td>No confidentiality</td></tr><tr><td>SMB encryption</td><td>Confidentiality in transit</td><td>SMB 3.0+ only; can be set per share</td></tr><tr><td>SMB 1.0 removal</td><td>Attack surface</td><td><code>Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</code></td></tr><tr><td>Firewall profile rules</td><td>Reachability</td><td>One protocol working and another failing usually means the active profile</td></tr><tr><td>Dropped packet logging</td><td>Evidence</td><td>Enable per active profile before you blame the app</td></tr></tbody></table>
+<ul><li>Share permission x NTFS permission = the stricter wins. Tighten both layers.</li><li>NTLM removal: audit, inventory, exempt the named apps, then block in stages.</li><li>Microsoft Entra Password Protection on-premises needs a proxy service plus a DC agent per forest.</li></ul>
+<h2>Defender and baselines</h2>
+<ul><li>ASR and Controlled folder access: pilot in <strong>audit mode</strong>, review events, then enforce with narrow exclusions.</li><li>Onboarding package is tenant-specific and can expire; a stale blob shows as inactive in the portal.</li><li>Live response can isolate a device while keeping it powered for memory capture.</li><li>Security Compliance Toolkit and <strong>Policy Analyzer</strong> diff current GPOs against the Microsoft baseline.</li><li>Advanced audit subcategories are ignored unless <strong>Force audit policy subcategory settings to override</strong> is enabled.</li><li>Certificate template abuse: remove <strong>Enrollee Supplies Subject</strong>, restrict enrolment, revoke issued certificates.</li><li>DNS zone transfers should name allowed secondary servers, never &quot;any server&quot;.</li><li>Authorise DHCP servers in AD DS to stop rogue Windows DHCP servers.</li></ul>
+<h2>Fast facts</h2>
+<ul><li>Event <strong>4740</strong> = account locked out; correlate with <strong>4625</strong> on the source device.</li><li>Event <strong>4624</strong>/<strong>4634</strong> = successful logon/logoff; <strong>4768</strong>/<strong>4769</strong> = Kerberos tickets.</li><li>Just-in-time VM access keeps management ports closed except during an approved window.</li><li>Credential Guard is not disk encryption; BitLocker is not credential isolation.</li></ul>
+<footer>AZ-802 cheat sheet 2 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+<article class="sheet" id="sheet-3" aria-label="Windows Server administration">
+<h1>AZ-802 cheat sheet 3/5 - Windows Server administration</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Azure Arc versus Windows Admin Center</h2>
+<table><thead><tr><th>Question</th><th>Azure Arc</th><th>Windows Admin Center</th></tr></thead><tbody><tr><td>What is it</td><td>Azure control plane projected onto a server</td><td>Browser-based management gateway</td></tr><tr><td>Scope</td><td>Fleet: inventory, policy, extensions, patching</td><td>One server, cluster or HCI system at a time</td></tr><tr><td>Connection</td><td>Agent dials <strong>outbound 443</strong>; no inbound port</td><td>Gateway on 443; WinRM 5985 or 5986 to nodes</td></tr><tr><td>Needs domain join</td><td>No</td><td>No, but domain credentials help</td></tr><tr><td>Typical answer</td><td>&quot;manage from Azure without migrating&quot;</td><td>&quot;manage this server or cluster from a browser&quot;</td></tr></tbody></table>
+<ul><li>Arc resource type: <code>Microsoft.HybridCompute/machines</code>.</li><li>Onboarding creates a <strong>system-assigned managed identity</strong>; the agent uses it to authenticate.</li><li>Extensions are pull-based: Azure signals the agent, the agent downloads and installs.</li><li><code>azcmagent check</code> tests endpoints, proxy and TLS before you open a ticket.</li><li>Strict proxy allowlist? Use an <strong>Arc gateway</strong> to collapse the endpoint list.</li><li>No inbound RDP or SSH? Arc run command and Arc SSH tunnel through the agent.</li><li>Arc is also the delivery path for <strong>Extended Security Updates</strong> on out-of-support servers.</li></ul>
+<h2>Patching</h2>
+<table><thead><tr><th>Tool</th><th>Covers</th><th>Notes</th></tr></thead><tbody><tr><td>Azure Update Manager</td><td>Azure VMs and Arc-enabled servers</td><td>Maintenance configurations, windows, reboot options, compliance in Azure</td></tr><tr><td>WSUS</td><td>Domain member servers</td><td>Distribution only; no Azure reporting plane</td></tr><tr><td>Cluster aware updating</td><td>Cluster nodes</td><td>Pause, drain, patch, restart, resume in sequence</td></tr><tr><td>Hotpatch</td><td>Windows Server 2025 and Azure Edition</td><td>Fewer reboots; orchestrated by Update Manager</td></tr></tbody></table>
+<ul><li>No assessment data on an Arc server? Check the update extension health and periodic assessment setting.</li><li>On-demand assessment refreshes compliance without changing the schedule.</li></ul>
+<h2>Migration decision</h2>
+<table><thead><tr><th>Need</th><th>Service</th></tr></thead><tbody><tr><td>Inventory, readiness and sizing before migration</td><td>Azure Migrate with the appliance</td></tr><tr><td>Agentless VMware discovery</td><td>Appliance connected to vCenter</td></tr><tr><td>Physical servers or non-VMware</td><td>Agent-based migration with the mobility service</td></tr><tr><td>Validate before cutover</td><td>Test migration into an isolated network</td></tr><tr><td>Move file servers with shares, permissions and identity</td><td>Storage Migration Service</td></tr><tr><td>Keep servers on-premises but manage from Azure</td><td>Azure Arc</td></tr><tr><td>Servers already in Azure, baseline services</td><td>Azure Automanage machine best practices</td></tr></tbody></table>
+<ul><li>Performance-based assessment plus a comfort factor right-sizes VMs; as-on-premises sizing overstates.</li><li>Dependency analysis defines application groups and migration waves.</li><li>Migrate moves; Arc manages in place. Most estates need both.</li></ul>
+<h2>Installation options</h2>
+<table><thead><tr><th>Option</th><th>Shell</th><th>Use it when</th></tr></thead><tbody><tr><td>Server Core</td><td>Minimal, SConfig on first boot</td><td>AD DS, DNS, DHCP, Hyper-V, file services; remote management</td></tr><tr><td>Desktop Experience</td><td>Full desktop</td><td>Roles and apps that depend on the graphical shell</td></tr><tr><td>Server Core + App Compatibility FOD</td><td>Minimal plus some desktop binaries</td><td>Legacy component needs a few libraries, not a full shell</td></tr><tr><td>Nano Server</td><td>Container and minimal host roles</td><td>Not a domain controller; narrow role set</td></tr></tbody></table>
+<ul><li>Convert Core to Desktop Experience: <code>Install-WindowsFeature Server-Gui-Mgmt-Infra, Server-Gui-Shell</code>, then restart.</li><li>Isolated server and role payload missing: mount media and rerun with <code>-Source</code>.</li><li>Server Core promotion: <code>Install-ADDSDomainController -DomainName corp.contoso.com -InstallDns</code>.</li></ul>
+<h2>Remote management</h2>
+<table><thead><tr><th>Task</th><th>Command or port</th></tr></thead><tbody><tr><td>Enable PowerShell remoting</td><td><code>Enable-PSRemoting -Force</code> (WinRM 5985 plus firewall)</td></tr><tr><td>Encrypted remoting</td><td>HTTPS listener on <strong>5986</strong> with a trusted certificate</td></tr><tr><td>Server Manager remote management</td><td><code>Configure-SMRemoting.exe -enable</code></td></tr><tr><td>Test the listener</td><td><code>Test-WSMan &lt;server&gt;</code></td></tr><tr><td>Second hop to another server</td><td>CredSSP or constrained delegation</td></tr><tr><td>Create a share without a GUI</td><td><code>New-SmbShare -Name X -Path D:\X -ChangeAccess DOMAIN\Group</code></td></tr></tbody></table>
+<ul><li>WinRM works locally but not remotely = port path or listener binding, not the service.</li><li>Double-hop access denied = delegation, not file permissions.</li><li>WAC high availability = two gateways, active-passive, shared certificate, load balancer or DNS name.</li><li>WAC Azure tools require the gateway to be <strong>registered with Azure</strong>.</li></ul>
+<h2>Fast facts</h2>
+<ul><li>Arc agent services fail to start after hardening: check service identity and logon rights.</li><li>Rebuilt server shows two Arc resources: offboard the stale resource, then reconnect.</li><li>Azure Migrate appliance disconnected: outbound endpoints, proxy, or expired registration key.</li><li>Defender for Servers Plan 2 adds vulnerability assessment, file integrity monitoring and JIT.</li></ul>
+<footer>AZ-802 cheat sheet 3 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+<article class="sheet" id="sheet-4" aria-label="Storage and file services">
+<h1>AZ-802 cheat sheet 4/5 - Storage and file services</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Azure File Sync versus Azure Files</h2>
+<table><thead><tr><th>Question</th><th>Azure Files</th><th>Azure File Sync</th></tr></thead><tbody><tr><td>What it is</td><td>Managed SMB share in Azure</td><td>Agent that syncs an Azure share with Windows Servers</td></tr><tr><td>Client access</td><td>Direct over SMB 445, needs the port open</td><td>Local SMB to the server endpoint</td></tr><tr><td>Local performance</td><td>WAN latency</td><td>LAN speed</td></tr><tr><td>Cloud copy</td><td>The share itself</td><td>The <strong>cloud endpoint</strong></td></tr><tr><td>Offline/local cache</td><td>No</td><td>Yes, full or tiered</td></tr><tr><td>Pick it when</td><td>Cloud-native share, lift-and-shift</td><td>Branch caching, cloud tiering, central copy</td></tr></tbody></table>
+<ul><li>Sync group = <strong>one</strong> cloud endpoint plus <strong>one server endpoint per server</strong>. Endpoints cannot overlap or nest.</li><li>Cloud tiering needs a volume free space policy <strong>and</strong> a date policy; if the free space target is already met, nothing tiers.</li><li>Tiered files are reparse points; the filter driver recalls them on first open, so the first read is slower.</li><li>Conflicts are last-writer-wins with the losing copy kept as a conflict file.</li><li>Bandwidth throttling is scheduled, not implied by tiering.</li><li>Azure File Sync is not backup: use Azure Files snapshots or Azure Backup to recover deletions.</li><li>Port 445 blocked is the classic mount failure; authentication errors look different.</li></ul>
+<h2>DFS Namespaces versus DFS Replication</h2>
+<table><thead><tr><th>Feature</th><th>Namespace</th><th>Replication</th></tr></thead><tbody><tr><td>Purpose</td><td>One stable path across servers</td><td>Keep content consistent between servers</td></tr><tr><td>Unit</td><td>Namespace root and folder targets</td><td>Replicated folder and replication group</td></tr><tr><td>Domain-based</td><td>Stored in AD DS, multiple namespace servers</td><td>Needs AD DS for the topology</td></tr><tr><td>Failure symptom</td><td>Intermittent opens when a target is offline</td><td>Backlog, event 2213, inconsistent files</td></tr></tbody></table>
+<ul><li>Remove or disable an offline folder target; do not leave it receiving referrals.</li><li>DFSR is file-level with change-based replication, suitable for documents and minutes-level RPO.</li><li>Event <strong>2213</strong> means a dirty shutdown paused replication; check backlog before reinitialising.</li></ul>
+<h2>Storage Replica versus DFS Replication versus Hyper-V Replica</h2>
+<table><thead><tr><th>Option</th><th>Level</th><th>RPO</th><th>Scope</th></tr></thead><tbody><tr><td>Storage Replica</td><td>Block, volume</td><td>Near zero in synchronous mode</td><td>Volumes, cluster-to-cluster, stretch cluster</td></tr><tr><td>DFS Replication</td><td>File</td><td>Minutes</td><td>Folders between servers</td></tr><tr><td>Hyper-V Replica</td><td>Virtual machine</td><td>Configurable per VM</td><td>Individual VMs over a WAN</td></tr><tr><td>Azure File Sync</td><td>File</td><td>Minutes</td><td>Server endpoints plus Azure Files</td></tr></tbody></table>
+<ul><li>Storage Replica needs equal data volume sizes, a dedicated log volume sized for the outage window, and adequate bandwidth.</li><li>Log full = partner could not keep up; restore the link, let the log drain, then resume.</li><li>Synchronous = lowest RPO, slower writes. Asynchronous = better write performance, non-zero RPO.</li></ul>
+<h2>Permissions, quotas and screening</h2>
+<ul><li>Effective access = share permission intersect NTFS permission. The stricter wins.</li><li>Modify is the usual least privilege for application data; Full Control adds permission and ownership changes.</li><li>Access-based enumeration hides entries the user cannot access.</li><li>FSRM hard quota enforces and can warn at a percentage; soft quota only monitors.</li><li>File screening blocks by file group, such as executables, on a path.</li><li>Per-share SMB encryption protects regulated data without breaking other shares.</li></ul>
+<h2>Volumes and platforms</h2>
+<table><thead><tr><th>Technology</th><th>Use it for</th><th>Key limit</th></tr></thead><tbody><tr><td>Storage Spaces</td><td>Pooled disks, thin provisioning, tiers</td><td>Pool capacity must be monitored</td></tr><tr><td>Storage Spaces Direct</td><td>Hyper-converged shared storage from local disks</td><td>Two-node clusters need careful quorum</td></tr><tr><td>Data Deduplication</td><td>Duplicate blocks across files on a volume</td><td>Scheduled job; choose the optimisation type</td></tr><tr><td>Storage QoS</td><td>Cap noisy-neighbour IOPS on Hyper-V</td><td>Policy per virtual disk</td></tr><tr><td>iSCSI target</td><td>Block storage over Ethernet</td><td>MPIO on the initiator for multipath</td></tr><tr><td>ReFS</td><td>VHDX, checkpoints, integrity streams</td><td>Not for every workload</td></tr><tr><td>BranchCache</td><td>Repeated WAN reads</td><td>Read-heavy content only</td></tr></tbody></table>
+<h2>Storage Migration Service</h2>
+<table><thead><tr><th>Phase</th><th>What happens</th></tr></thead><tbody><tr><td>Inventory</td><td>Shares, volumes, permissions, users and groups from the source</td></tr><tr><td>Transfer</td><td>Copy to the chosen Windows Server destination via the orchestrator</td></tr><tr><td>Cutover</td><td>Take over source name and IP so clients keep working</td></tr></tbody></table>
+<ul><li>Validate the transfer before cutover; cutover moves identity, not just data.</li><li>Retiring an old file server onto a new on-premises server is an SMS job, not Azure File Sync.</li></ul>
+<h2>Fast facts</h2>
+<ul><li>ReFS for VHDX and block cloning; NTFS is fine for general file shares.</li><li>Deduplication savings appear only after the optimisation job runs.</li><li>Thin provisioning overcommits; watch pool free space.</li><li>Azure Files tiers: hot and transaction optimised for frequent access, cool for rare access with higher latency.</li></ul>
+<footer>AZ-802 cheat sheet 4 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+<article class="sheet" id="sheet-5" aria-label="High availability and disaster recovery">
+<h1>AZ-802 cheat sheet 5/5 - High availability and disaster recovery</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Quorum and witnesses</h2>
+<table><thead><tr><th>Model</th><th>Nodes</th><th>Witness</th><th>Tolerates</th></tr></thead><tbody><tr><td>Node majority</td><td>Odd</td><td>None</td><td>(nodes - 1) / 2 failures</td></tr><tr><td>Node and disk majority</td><td>Even</td><td>Disk on shared storage</td><td>Two nodes, or one node plus the disk</td></tr><tr><td>Node and file share majority</td><td>Even</td><td>SMB share on another server</td><td>Two nodes, or one node plus the share</td></tr><tr><td>Node and cloud majority</td><td>Even</td><td>Blob in an Azure Storage account</td><td>Two nodes, or one node plus the cloud</td></tr></tbody></table>
+<ul><li>Even node count needs a witness; odd node count does not.</li><li>Dynamic quorum adjusts votes as nodes leave; dynamic witness toggles the witness vote.</li><li>Place the witness outside the node sites so one site outage cannot remove both nodes and the witness.</li><li>Do not put a disk witness on a CSV: CSV maintenance removes the witness too.</li><li>Cloud witness needs outbound HTTPS, DNS resolution and accurate time; it does not need inbound access.</li><li>Losing the witness with all nodes online does not lose quorum; it only matters in a split.</li><li>Quorum lost after a dual reboot: force quorum on one node, then fix the configuration.</li></ul>
+<h2>Cluster building blocks</h2>
+<table><thead><tr><th>Item</th><th>Purpose</th></tr></thead><tbody><tr><td>Cluster name object (CNO)</td><td>Cluster identity in AD DS and DNS; needs share permissions for a file share witness</td></tr><tr><td>Cluster shared volume (CSV)</td><td>Simultaneous access with coordinated ownership for Hyper-V</td></tr><tr><td>Redirected access</td><td>I/O routed through the coordinator because direct I/O is unavailable; adds latency</td></tr><tr><td>Preferred owner / possible owner</td><td>Placement order versus where a role may run at all</td></tr><tr><td>Failover priority</td><td>Start order after a node failure; needs reserved capacity to matter</td></tr><tr><td>Cluster aware updating</td><td>Pause, drain, patch, resume each node in turn</td></tr><tr><td>Cluster OS rolling upgrade</td><td>Mixed-version nodes during an in-place version move</td></tr></tbody></table>
+<ul><li>Validate the configuration before production and after hardware changes.</li><li>One cluster network is a single point of failure; assign network roles deliberately and keep storage networks off heartbeats.</li><li>Live migration with shared-nothing moves the VM and its storage together.</li></ul>
+<h2>Replication versus backup</h2>
+<table><thead><tr><th>Need</th><th>Service</th></tr></thead><tbody><tr><td>Restore a file deleted three weeks ago</td><td>Azure Backup recovery point</td></tr><tr><td>Keep a service running through a regional outage</td><td>Azure Site Recovery</td></tr><tr><td>Point-in-time retention plus fast regional failover</td><td>Both</td></tr><tr><td>Per-VM async replication over a WAN</td><td>Hyper-V Replica</td></tr><tr><td>Block-level volume replication between clusters</td><td>Storage Replica cluster-to-cluster</td></tr><tr><td>Automatic VM failover inside a metro</td><td>Stretch cluster plus synchronous Storage Replica</td></tr></tbody></table>
+<ul><li>Backup answers &quot;restore from when&quot;; replication answers &quot;run somewhere else now&quot;.</li><li>A backup into the failed region cannot restore service during that failure.</li></ul>
+<h2>Azure Site Recovery</h2>
+<table><thead><tr><th>Operation</th><th>Effect</th></tr></thead><tbody><tr><td>Test failover</td><td>Isolated network, no impact on production or replication</td></tr><tr><td>Planned failover</td><td>Synchronises pending changes first; no data loss; for controlled moves</td></tr><tr><td>Unplanned failover</td><td>Uses the latest available recovery point</td></tr><tr><td>Commit</td><td>Finalises the failover; removes the ability to change the recovery point</td></tr><tr><td>Reprotect</td><td>Reverses replication so the original site becomes the target again</td></tr></tbody></table>
+<ul><li>Recovery plan groups run in order and support pre and post actions, which is how dependency chains and connection strings are handled.</li><li>Network mapping places recovered VMs in the right subnet; verify target resource group and network before failover.</li><li>RPO is a replication policy setting; retention does not change it.</li><li>Replication health critical with healthy infrastructure often means an expired provider or agent certificate.</li><li>Unsupported disk types, such as shared VHDX or oversized disks, block protection for that machine.</li><li>Hyper-V to Azure uses the provider on the host plus a cache storage account.</li></ul>
+<h2>Azure Backup</h2>
+<ul><li>Recovery Services vault holds policies, protected items and recovery points.</li><li>MARS agent backs up files, folders and system state directly from a Windows Server.</li><li>Backup vaults and Recovery Services vaults are different resources; Site Recovery uses Recovery Services.</li><li>Azure Backup is not a failover mechanism; it restores.</li></ul>
+<h2>Fast facts</h2>
+<ul><li>Failover clustering is for availability of a service; network load balancing distributes stateless traffic.</li><li>Storage Replica needs equal data volumes and a dedicated log volume.</li><li>CSV ownership stays with the volume; the workload moves between nodes.</li><li>Cluster creation fails at the CNO step: delegate computer object creation or pre-stage the CNO.</li></ul>
+<footer>AZ-802 cheat sheet 5 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+</main>
+</body>
+</html>
